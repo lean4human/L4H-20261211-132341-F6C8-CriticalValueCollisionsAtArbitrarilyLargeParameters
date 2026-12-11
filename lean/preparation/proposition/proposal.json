@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For real $\\kappa>1$, $x>1$ and $a\\ge 1$, Definition 4.2 gives the function\n\n$$\nF^{[\\kappa]}(x,a)=\\frac{1}{\\kappa\\log x}\\log\\!\\left(\n\\frac{(x^{a+1}-1)^\\kappa-(x^a-1)^\\kappa}\n     {(x^{a+1}-x)^\\kappa-(x^a-x)^\\kappa}\\right).\n$$",
+      "id": "critical-value-function",
+      "lean_fragment": "criticalValue (κ x a : ℝ) : ℝ :=\n    Real.log (((x ^ (a + 1) - 1) ^ κ - (x ^ a - 1) ^ κ) /\n      ((x ^ (a + 1) - x) ^ κ - (x ^ a - x) ^ κ)) / (κ * Real.log x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a prime $p$, Definition 4.19 gives the set of critical values associated with $p$.\n\n$$\nE_p^{[\\kappa]}=\\{F^{[\\kappa]}(p,j):j\\in\\mathbb Z_{>0}\\}.\n$$\n\nFix any two distinct primes $p,q$. For every real bound $B$, does there exist a real parameter $\\kappa>\\max\\{1,B\\}$ such that\n\n$$\nE_p^{[\\kappa]}\\cap E_q^{[\\kappa]}\\ne\\varnothing.\n\\tag{73}\n$$",
+      "id": "critical-value-set-and-collision",
+      "lean_fragment": "∃ i j : ℕ, 1 ≤ i ∧ 1 ≤ j ∧\n      criticalValue κ (p : ℝ) (i : ℝ) = criticalValue κ (q : ℝ) (j : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix any two distinct primes $p,q$. For every real bound $B$, does there exist a real parameter $\\kappa>\\max\\{1,B\\}$ such that\n\n$$\nE_p^{[\\kappa]}\\cap E_q^{[\\kappa]}\\ne\\varnothing.\n\\tag{73}\n$$",
+      "id": "distinct-primes-and-arbitrary-bound",
+      "lean_fragment": "∀ p q : ℕ, p.Prime → q.Prime → p ≠ q → ∀ B : ℝ,\n    ∃ κ : ℝ, max 1 B < κ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each such $p,q$ and each real $B$, can one find a real $\\kappa>\\max\\{1,B\\}$ and positive integers $i,j$ such that\n\n$$\nF^{[\\kappa]}(p,i)=F^{[\\kappa]}(q,j).\n$$",
+      "id": "positive-index-witnesses",
+      "lean_fragment": "∃ κ : ℝ, max 1 B < κ ∧ ∃ i j : ℕ, 1 ≤ i ∧ 1 ≤ j ∧\n      criticalValue κ (p : ℝ) (i : ℝ) = criticalValue κ (q : ℝ) (j : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9eadd4f32ba73ae59dff0763d8d6547284f26a6d",
+  "reading": {
+    "en": {
+      "contribution": "The formal target asks whether every fixed pair of distinct primes shares a critical value for arbitrarily large real parameters. It expresses a shared value by equality of the two function values at positive integer indices.",
+      "credit": "Steve Fan, Mits Kobayashi and Grant Molnar posed the question in Section Eight of the first arXiv version. TrureTuring established the stronger density of real collision parameters for each pair of distinct primes, which gives an affirmative answer to the registered question.",
+      "motivation": "A shared critical value lets the exponents of two distinct primes change at the same threshold in the maximization that defines the parameter dependent colossally abundant numbers.",
+      "statement": "For real $\\kappa>1$, $x>1$ and $a\\ge 1$, Definition 4.2 gives the function\n\n$$\nF^{[\\kappa]}(x,a)=\\frac{1}{\\kappa\\log x}\\log\\!\\left(\n\\frac{(x^{a+1}-1)^\\kappa-(x^a-1)^\\kappa}\n     {(x^{a+1}-x)^\\kappa-(x^a-x)^\\kappa}\\right).\n$$\n\nFor a prime $p$, Definition 4.19 gives the set of critical values associated with $p$.\n\n$$\nE_p^{[\\kappa]}=\\{F^{[\\kappa]}(p,j):j\\in\\mathbb Z_{>0}\\}.\n$$\n\nFix any two distinct primes $p,q$. For every real bound $B$, does there exist a real parameter $\\kappa>\\max\\{1,B\\}$ such that\n\n$$\nE_p^{[\\kappa]}\\cap E_q^{[\\kappa]}\\ne\\varnothing.\n\\tag{73}\n$$\n\nEquivalently, for each such $p,q$ and each real $B$, can one find a real $\\kappa>\\max\\{1,B\\}$ and positive integers $i,j$ such that\n\n$$\nF^{[\\kappa]}(p,i)=F^{[\\kappa]}(q,j).\n$$",
+      "title": "Critical-value collisions for distinct primes at arbitrarily large parameters"
+    },
+    "zh": {
+      "contribution": "形式化询问每对固定的不同素数是否在任意大的实参数处共享临界值，用两个正整数指标处的函数值相等来表达交集非空。",
+      "credit": "Steve Fan、Mits Kobayashi 和 Grant Molnar 在 arXiv 第一版第八节提出原问。TrureTuring 证明了更强的稠密性结论，即每对不同素数的实参数碰撞在大于一的范围内稠密，由此肯定回答本站登记的子问。",
+      "motivation": "在定义给定参数下极丰数的极大化问题中，共同临界值使两个不同素数的指数可以在同一阈值发生变化。",
+      "statement": "对实数 $\\kappa>1$、$x>1$ 和 $a\\ge 1$，定义 4.2 给出如下函数。\n\n$$\nF^{[\\kappa]}(x,a)=\\frac{1}{\\kappa\\log x}\\log\\!\\left(\n\\frac{(x^{a+1}-1)^\\kappa-(x^a-1)^\\kappa}\n     {(x^{a+1}-x)^\\kappa-(x^a-x)^\\kappa}\\right).\n$$\n\n对素数 $p$，定义 4.19 给出与 $p$ 对应的临界值集合。\n\n$$\nE_p^{[\\kappa]}=\\{F^{[\\kappa]}(p,j):j\\in\\mathbb Z_{>0}\\}.\n$$\n\n任取两个不同的素数 $p,q$。对每个实数下界 $B$，是否存在实参数 $\\kappa>\\max\\{1,B\\}$ 使下式成立？\n\n$$\nE_p^{[\\kappa]}\\cap E_q^{[\\kappa]}\\ne\\varnothing.\n\\tag{73}\n$$\n\n等价地，对每一对这样的 $p,q$ 和每个实数 $B$，是否存在实数 $\\kappa>\\max\\{1,B\\}$ 和正整数 $i,j$ 使下式成立？\n\n$$\nF^{[\\kappa]}(p,i)=F^{[\\kappa]}(q,j).\n$$",
+      "title": "不同素数在任意大实参数下的临界值碰撞"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-132341-F6C8-CriticalValueCollisionsAtArbitrarilyLargeParameters",
+  "review_scope": {
+    "boundary_cases": "The maximum with one covers all real bounds, including bounds below or equal to one. The inequalities exclude parameter one and index zero. At index one the lower denominator base is zero and the denominator itself is positive.",
+    "correspondence": {
+      "conclusion": "For each such pair and each real bound there exists a real parameter above both thresholds with equal critical values at two positive integer indices, equivalently with a nonempty intersection of the two prime specific sets.",
+      "correspondence": "Lean reads the real parameter and both base and index arguments in the paper order. It takes the logarithm of the same ratio, divides by the same normalizing coefficient, and expresses the same intersection using equality of values.",
+      "definitions": "Definition Four dot Two gives the real critical value function and Definition Four dot Nineteen gives its image at positive integer indices for each prime. The local Lean function implements the paper formula and the target spells out image intersection by witnesses.",
+      "hypotheses": "The two bases are distinct natural primes. The bound may be any real number. The chosen parameter exceeds both one and the bound, and the two indices are positive integers.",
+      "reviewer": "site-review-h2juWLXmqcyW2-gu1s_bhyTs_oyeuClgPuAxsw680h8",
+      "scope": "The words any large in the second source question are read existentially for arbitrarily large real parameters, consistent with the neighboring existence questions and the archived Blueprint reading. The separate first and third questions have their own catalog coordinates.",
+      "source_statement": "The first arXiv version of A family of analogues to the Robin criterion asks the three collision questions in Section Eight, page forty-one, immediately after Equation Seventy-Three. The frozen statement registers the middle question with an arbitrary real lower bound."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the function directly. The paper definitions and Equation Seventy-Three justify the translation. The TrureTuring theorem cited in the saved references gives a full affirmative solution for this scope.",
+    "domains": "Lean uses natural primes and natural indices at least one. The bound and parameter are real. The casts of prime bases and index witnesses land in the base and index domains of the paper definition.",
+    "nonvacuity": "There are distinct natural primes and every prescribed real bound admits domain parameters above it. The existence requirement asks for a collision at such a parameter, which places a further condition on those choices.",
+    "preparer": "site-publication-9eadd4f32ba73ae59dff0763d8d6547284f26a6d",
+    "reviewer": "site-review-h2juWLXmqcyW2-gu1s_bhyTs_oyeuClgPuAxsw680h8",
+    "source_sha256": "60dd6aab7e1b2175572ff931b85bdbd284487884e471e24f729659d47d35ae5e",
+    "target_digest": "dec52021a8b88160ea0d30197baeb05a79826f10578ab6a55bf95f7e899af39f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Steve Fan",
+      "Mits Kobayashi",
+      "Grant Molnar"
+    ],
+    "locator": "arXiv preprint 2511.02106, version one. Section Eight, page forty-one, the second question immediately following Equation Seventy-Three.",
+    "path": "README.md",
+    "prior_credit": "Steve Fan, Mits Kobayashi and Grant Molnar posed this question after giving a collision for the primes two and five in Example Four dot Twenty-One. TrureTuring proves the stronger result that the real collision parameters for every pair of distinct primes are dense above one. An interval chosen above any given bound gives an affirmative answer to the arbitrarily large parameter question.",
+    "revision": "9eadd4f32ba73ae59dff0763d8d6547284f26a6d",
+    "sha256": "60dd6aab7e1b2175572ff931b85bdbd284487884e471e24f729659d47d35ae5e"
+  },
+  "source_digest": "60dd6aab7e1b2175572ff931b85bdbd284487884e471e24f729659d47d35ae5e",
+  "sources": {
+    "README.md": {
+      "sha256": "60dd6aab7e1b2175572ff931b85bdbd284487884e471e24f729659d47d35ae5e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let criticalValue (κ x a : ℝ) : ℝ :=\n    Real.log (((x ^ (a + 1) - 1) ^ κ - (x ^ a - 1) ^ κ) /\n      ((x ^ (a + 1) - x) ^ κ - (x ^ a - x) ^ κ)) / (κ * Real.log x)\n  ∀ p q : ℕ, p.Prime → q.Prime → p ≠ q → ∀ B : ℝ,\n    ∃ κ : ℝ, max 1 B < κ ∧ ∃ i j : ℕ, 1 ≤ i ∧ 1 ≤ j ∧\n      criticalValue κ (p : ℝ) (i : ℝ) = criticalValue κ (q : ℝ) (j : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "dec52021a8b88160ea0d30197baeb05a79826f10578ab6a55bf95f7e899af39f"
+  },
+  "target_id": "proposition"
+}

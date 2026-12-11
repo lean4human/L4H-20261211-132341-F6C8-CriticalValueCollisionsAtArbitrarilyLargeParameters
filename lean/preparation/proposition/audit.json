@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index one the smaller base in the denominator is zero, which has real power zero for the allowed positive exponent. The larger base is strictly positive and the denominator stays positive.",
+      "clause": "critical-value-function",
+      "conclusion": "Lean takes the natural logarithm of the stated quotient and divides by the product of the parameter and the logarithm of the base. This is the same as multiplying by the reciprocal factor in the manuscript.",
+      "definitions": "The numerator uses the bases given by the next and current powers of the base variable minus one. The denominator uses the corresponding powers minus the base variable. Both differences use the same real parameter as exponent.",
+      "dependencies": "The target uses real power and real logarithm from Mathlib. The formula appears directly inside the target, and the fixed upstream function has the same real expression.",
+      "hypotheses": "The target uses prime bases and positive natural indices cast to reals. Its strict lower bound on the parameter includes the requirement that it be greater than one.",
+      "nonvacuity": "For each allowed index the two power differences are positive because each pair has strictly ordered nonnegative bases. The logarithm of the base is positive for a prime base.",
+      "quantifiers": "Definition Four dot Two supplies the expression for each real parameter greater than one, each real base greater than one and each real index at least one. The local function takes those three real arguments.",
+      "scope_and_credit": "The expression and its domain are from Fan, Kobayashi and Molnar, Definition Four dot Two, across pages sixteen and seventeen of the first arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero and the infinity convention do not enter either prime specific set. The Lean conditions start both natural number indices at one.",
+      "clause": "critical-value-set-and-collision",
+      "conclusion": "A nonempty intersection gives two indices with equal critical values. Conversely, the common value of two such indices belongs to both sets.",
+      "definitions": "Definition Four dot Nineteen defines the prime specific set as the image of the positive integers under the critical value function. Equation Seventy-Three asks whether the two such images intersect.",
+      "dependencies": "The equality encoding uses only the function of Definition Four dot Two and the prime specific images in Definition Four dot Nineteen.",
+      "hypotheses": "Both values use the same parameter and distinct prime bases. The two indices are drawn independently from the positive integers.",
+      "nonvacuity": "The image contains at least the value at index one for each prime, while membership in both images is a substantive further requirement.",
+      "quantifiers": "For each of the two primes the set ranges over all positive integer indices at the same fixed real parameter. A common element supplies one index for each prime.",
+      "scope_and_credit": "Fan, Kobayashi and Molnar give the set definition on page thirty-one and write the intersection condition on page forty-one in Equation Seventy-Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For bounds at or below one the strict domain threshold is one. For larger bounds the parameter must strictly exceed the specified bound.",
+      "clause": "distinct-primes-and-arbitrary-bound",
+      "conclusion": "The chosen real parameter is strictly above both the bound and one, and its two prime specific critical value sets have a common value.",
+      "definitions": "The bound expresses the arbitrarily large reading of the second question. Taking the maximum of one and the bound keeps the chosen parameter in the domain of the paper.",
+      "dependencies": "The original future work paragraph first fixes the two primes and then asks its second question about large parameters. The saved density theorem supplies witnesses beyond each real bound.",
+      "hypotheses": "The domain conditions are primality and distinctness of the two natural numbers. The real bound has no restriction.",
+      "nonvacuity": "Distinct prime pairs exist, and the real bound can exceed any fixed numerical example. For every such bound there are permissible real parameters to search.",
+      "quantifiers": "The primes are universally quantified first, followed by an arbitrary real bound. A single real parameter can be chosen for each pair and bound.",
+      "scope_and_credit": "The cited authors ask this separately from the first question about a single real witness and the third question about an integer parameter. The registration uses the arbitrarily large real parameter reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is permitted for each prime. The same integer may serve as both indices, since the distinctness condition concerns the primes.",
+      "clause": "positive-index-witnesses",
+      "conclusion": "The equality asserts that the two function values coincide. Its two witnesses give the common value required by Equation Seventy-Three.",
+      "definitions": "Positive integers are represented by natural numbers with lower bound one. Lean casts the prime bases and the indices to the real arguments of the critical value function.",
+      "dependencies": "The set image definition justifies the witness encoding in the target. The fixed TrureTuring theorem supplies two positive index witnesses for a parameter in any chosen open interval above one.",
+      "hypotheses": "The indices may vary with the primes and bound. They must be positive, and each is evaluated at the real parameter chosen above the bound and one.",
+      "nonvacuity": "Each value is in the domain of the stated function, and a chosen pair of indices must meet the equality. The example for two and five illustrates a single collision.",
+      "quantifiers": "Both natural indices are existentially quantified after the primes, bound and parameter. Each index corresponds to the base of its own prime.",
+      "scope_and_credit": "The original paper provides the intersection question. The formal target expresses it using the positive indices from the original definition, and the full affirmative result follows from the separately credited density theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fb76f4dd59b3363627f39fd2ae4f1bc8b32ef5b79e70dbfdf09276afd5aa45aa",
+  "repository": "lean4human/L4H-20261211-132341-F6C8-CriticalValueCollisionsAtArbitrarilyLargeParameters",
+  "reviewer_operation": "site-review-h2juWLXmqcyW2-gu1s_bhyTs_oyeuClgPuAxsw680h8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript gives the complete arbitrarily large real parameter reading of the second question after Equation Seventy-Three. The audit covers the real critical value formula, the prime specific image indexed by positive integers, distinctness and primality, the arbitrary real bound, the strict selection of a parameter above one and the bound, and the two indices witnessing equality. Definition Four dot Two and Definition Four dot Nineteen fix the meanings of the function and the sets. The surrounding questions seek a single real witness and an integer witness respectively, and have separate source coordinates.",
+  "source_digest": "60dd6aab7e1b2175572ff931b85bdbd284487884e471e24f729659d47d35ae5e",
+  "target_id": "proposition"
+}
