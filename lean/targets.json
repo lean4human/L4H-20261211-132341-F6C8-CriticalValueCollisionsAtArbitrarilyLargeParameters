@@ -24,6 +24,30 @@
           "value": "在给定参数下定义极丰数的极大化问题中，共同临界值允许两个素数在同一阈值改变指数。原题询问对每一对固定的不同素数，是否存在任意大的实参数使它们共享临界值。"
         }
       },
+      "review": {
+        "boundary_cases": "The maximum with one covers all real bounds, including bounds below or equal to one. The inequalities exclude parameter one and index zero. At index one the lower denominator base is zero and the denominator itself is positive.",
+        "correspondence": {
+          "conclusion": "For each such pair and each real bound there exists a real parameter above both thresholds with equal critical values at two positive integer indices, equivalently with a nonempty intersection of the two prime specific sets.",
+          "correspondence": "Lean reads the real parameter and both base and index arguments in the paper order. It takes the logarithm of the same ratio, divides by the same normalizing coefficient, and expresses the same intersection using equality of values.",
+          "definitions": "Definition Four dot Two gives the real critical value function and Definition Four dot Nineteen gives its image at positive integer indices for each prime. The local Lean function implements the paper formula and the target spells out image intersection by witnesses.",
+          "hypotheses": "The two bases are distinct natural primes. The bound may be any real number. The chosen parameter exceeds both one and the bound, and the two indices are positive integers.",
+          "reviewer": "site-review-h2juWLXmqcyW2-gu1s_bhyTs_oyeuClgPuAxsw680h8",
+          "scope": "The words any large in the second source question are read existentially for arbitrarily large real parameters, consistent with the neighboring existence questions and the archived Blueprint reading. The separate first and third questions have their own catalog coordinates.",
+          "source_statement": "The first arXiv version of A family of analogues to the Robin criterion asks the three collision questions in Section Eight, page forty-one, immediately after Equation Seventy-Three. The frozen statement registers the middle question with an arbitrary real lower bound."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the function directly. The paper definitions and Equation Seventy-Three justify the translation. The TrureTuring theorem cited in the saved references gives a full affirmative solution for this scope.",
+        "domains": "Lean uses natural primes and natural indices at least one. The bound and parameter are real. The casts of prime bases and index witnesses land in the base and index domains of the paper definition.",
+        "evidence": {
+          "audit_sha256": "6ad1aadee0fb803e738fa6c884671e4d0356c133a41c4cd79cfcdaddadba6394",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fb76f4dd59b3363627f39fd2ae4f1bc8b32ef5b79e70dbfdf09276afd5aa45aa"
+        },
+        "nonvacuity": "There are distinct natural primes and every prescribed real bound admits domain parameters above it. The existence requirement asks for a collision at such a parameter, which places a further condition on those choices.",
+        "preparer": "site-publication-9eadd4f32ba73ae59dff0763d8d6547284f26a6d",
+        "reviewer": "site-review-h2juWLXmqcyW2-gu1s_bhyTs_oyeuClgPuAxsw680h8",
+        "source_sha256": "60dd6aab7e1b2175572ff931b85bdbd284487884e471e24f729659d47d35ae5e",
+        "target_digest": "dec52021a8b88160ea0d30197baeb05a79826f10578ab6a55bf95f7e899af39f"
+      },
       "source": {
         "authors": [
           "Steve Fan",
@@ -36,7 +60,7 @@
         "revision": "9eadd4f32ba73ae59dff0763d8d6547284f26a6d",
         "sha256": "60dd6aab7e1b2175572ff931b85bdbd284487884e471e24f729659d47d35ae5e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dec52021a8b88160ea0d30197baeb05a79826f10578ab6a55bf95f7e899af39f"
     }
   }
